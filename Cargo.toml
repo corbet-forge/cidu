@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = ["cfrgu"]
+
+[workspace.package]
+edition = "2021"
+version = "0.5.5"
+license = "LGPL-3.0-only WITH LGPL-3.0-linking-exception"
+repository = "https://git.corbet.ch/corbet-forge/cidu.git"
+
+[workspace.dependencies]
+cqlt = { git = "https://git.corbet.ch/corbet-forge/cqlt", rev = "0849b9721947eac943e121204a02129b6dd4bedd" }
+serde = { version = "1", features = ["derive"] }
+toml = "1.0"
+cfrgl = { git = "https://git.corbet.ch/corbet-forge/cfrg", branch = "main" }
+cfrgf = { git = "https://git.corbet.ch/corbet-forge/cfrg", branch = "main" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
