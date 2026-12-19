@@ -1,0 +1,21 @@
+schema = 1
+project = "cidu"
+
+[render]
+render_schema = 3
+
+# One job gives the verdict of every commit (schema 3 runs only verdict jobs per commit; a workflow holds verdict jobs only)
+[verdict]
+jobs = ["verify"]
+
+# Formatting, Clippy with warnings denied and the tests of every member of the workspace.
+[checks.test]
+kind = "cargo"
+workspace = true
+
+[jobs.verify]
+scheduler = "forgejo"
+runs_on = "linux"
+checks = ["test"]
+workflow = "ci"
+command = ["ccid:run-declared-checks"]
