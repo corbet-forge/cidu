@@ -33,5 +33,7 @@ rustc -vV >&2
 for program in "${programs[@]}"; do
   dir=${program%%:*}
   out="$CIDR_RELEASE_DIR/$dir-${CIDR_RELEASE_VERSION}-src.tar.gz"
-  git -C "$root" archive --format=tar.gz --prefix="$dir-$CIDR_RELEASE_VERSION/" "HEAD:$dir" > "$out"
+  # A tree (HEAD:<dir>) carries no commit time, so git would stamp every entry with the time of the run; the commit's time makes the
+  # archive the same bytes on every rebuild.
+  git -C "$root" archive --format=tar.gz --mtime="@$(git -C "$root" log -1 --format=%ct HEAD)" --prefix="$dir-$CIDR_RELEASE_VERSION/" "HEAD:$dir" > "$out"
 done
