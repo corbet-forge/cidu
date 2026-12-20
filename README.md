@@ -4,6 +4,16 @@
 **Security and dependencies:** watched by Renovate (with OSV vulnerability alerts); an update is merged only when its tests pass. See the [security policy](SECURITY.md).
 <!-- ccid:security:end -->
 
-This repository holds the u letter crates of the cid family.
+The users letter of the forge family `cid`: people, teams and access on the forges.
 
-- `cfrgu`: access mirroring of cfrg: role maps, grants, identity maps and the membership of copies. Moved here from the cfrg repository.
+The packages of this letter are crates of one Cargo workspace.
+
+| Package | Kind | What |
+|---|---|---|
+| `cfrgu` | library | Access mirroring of cfrg: the role map and grants, the identity map, the paced apply executor and the membership of copies. Moved here from the cfrg repository with its history. |
+
+`cfrgu` takes the forge contract `cfrgf` from the [cidf](https://git.corbet.ch/corbet-forge/cidf) repository and the shared
+primitives `cfrgl` from the [cfrg](https://git.corbet.ch/corbet-forge/cfrg) repository, each by git from its main.
+
+CI is declared once, in `.ci/ccid.toml`: formatting, Clippy with warnings denied and the tests of the workspace
+(`cargo test --workspace`; no network, no credentials).
