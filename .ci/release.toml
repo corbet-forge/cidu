@@ -1,0 +1,9 @@
+schema = 1
+
+[[program]]
+name = "cfrgu"
+kind = "library"
+version = "cfrgu/Cargo.toml"
+build = ["ccid", "check", "--repo", ".", "--check", "pack"]
+channels = []
+packages = [{ registry = "forge", file = "cfrgu-{version}-src.tar.gz" }]

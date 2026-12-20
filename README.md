@@ -17,3 +17,5 @@ primitives `cfrgl` from the [cidl](https://git.corbet.ch/corbet-forge/cidl) repo
 
 CI is declared once, in `.ci/ccid.toml`: formatting, Clippy with warnings denied and the tests of the workspace
 (`cargo test --workspace`; no network, no credentials).
+
+The libraries are released on the forge only (a tag, a record and the package file on the forge release); consumers take them as git dependencies by revision.
