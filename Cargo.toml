@@ -13,7 +13,7 @@ cqlt = { git = "https://git.corbet.ch/corbet-forge/cqlt", rev = "0849b9721947eac
 serde = { version = "1", features = ["derive"] }
 toml = "1.0"
 cfrgl = { git = "https://git.corbet.ch/corbet-forge/cfrg", branch = "main" }
-cfrgf = { git = "https://git.corbet.ch/corbet-forge/cfrg", branch = "main" }
+cfrgf = { git = "https://git.corbet.ch/corbet-forge/cidf", branch = "main" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
