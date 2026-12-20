@@ -12,7 +12,7 @@ repository = "https://git.corbet.ch/corbet-forge/cidu.git"
 cqlt = { git = "https://git.corbet.ch/corbet-forge/cqlt", rev = "0849b9721947eac943e121204a02129b6dd4bedd" }
 serde = { version = "1", features = ["derive"] }
 toml = "1.0"
-cfrgl = { git = "https://git.corbet.ch/corbet-forge/cfrg", branch = "main" }
+cfrgl = { git = "https://git.corbet.ch/corbet-forge/cidl", branch = "main" }
 cfrgf = { git = "https://git.corbet.ch/corbet-forge/cidf", branch = "main" }
 
 [workspace.lints.rust]
