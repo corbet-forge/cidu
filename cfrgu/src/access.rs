@@ -7,7 +7,11 @@
 //! state. Live writes run through [`UnwiredTransport`], which refuses every
 //! call: wire a reviewed transport before touching a provider API.
 //!
-//! See `docs/access-sync.md` for the semantics contract.
+//! The semantics contract is `docs/access-sync.md` in the `corbet-forge/cfrg`
+//! repository (<https://git.corbet.ch/corbet-forge/cfrg.git>); this crate
+//! carries no copy of it. Every call in this draft carries
+//! `endpoint_verified: false`: templates still need live verification against
+//! the official provider references before any transport ships.
 use crate::{failure, Result};
 use cfrgf::model::{Forge, Level};
 use serde::{Deserialize, Serialize};
