@@ -9,7 +9,7 @@ license = "LGPL-3.0-only WITH LGPL-3.0-linking-exception"
 repository = "https://git.corbet.ch/corbet-forge/cidu.git"
 
 [workspace.dependencies]
-cqlt = { git = "https://git.corbet.ch/corbet-forge/cqlt", rev = "9ce9cb95c5ea2688d7e6f0859d548bab047781dd" }
+cqlt = { git = "https://git.corbet.ch/corbet-forge/cidc", branch = "main" }
 serde = { version = "1", features = ["derive"] }
 toml = "1.0"
 cfrgl = { git = "https://git.corbet.ch/corbet-forge/cidl", branch = "main" }
