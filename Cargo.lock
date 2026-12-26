@@ -149,7 +149,7 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 [[package]]
 name = "cfrgf"
 version = "0.5.5"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#fc64ce84fc8191e5407806bb67851d7992a31394"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#3745bd3156b052caa04969d50ff3e08255835655"
 dependencies = [
  "cfrgl",
  "cidf",
@@ -185,7 +185,7 @@ dependencies = [
 [[package]]
 name = "cidf"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#fc64ce84fc8191e5407806bb67851d7992a31394"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#3745bd3156b052caa04969d50ff3e08255835655"
 dependencies = [
  "getrandom 0.4.4",
  "rustls",
@@ -285,7 +285,7 @@ dependencies = [
 [[package]]
 name = "cqlt"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidc?branch=main#e3b1db9e3226293f3cbbfb37bc7834e05efd39bb"
+source = "git+https://git.corbet.ch/corbet-forge/cidc?branch=main#0a4fc29c85e0e8af8dfb9518414ad9de0c0bb43e"
 dependencies = [
  "serde",
  "serde_json",
