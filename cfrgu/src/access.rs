@@ -659,6 +659,36 @@ fn lookup<'a>(
     table.get(&forge).and_then(|grants| grants.get(target))
 }
 
+// The refusal of an empty snapshot says what really removes the grants: the baseline alone revokes nothing.
+fn empty_snapshot(
+    forge: Forge,
+    had: &BTreeMap<Target, WorldGrant>,
+    old: &World,
+    world: &World,
+) -> Box<dyn std::error::Error + Send + Sync> {
+    let held_elsewhere: BTreeSet<&str> = old
+        .forges
+        .iter()
+        .chain(world.forges.iter())
+        .filter(|(other, grants)| **other != forge && had.keys().any(|t| grants.contains_key(t)))
+        .map(|(other, _)| other.as_str())
+        .collect();
+    let elsewhere = if held_elsewhere.is_empty() {
+        "no other forge holds them".to_owned()
+    } else {
+        let names: Vec<&str> = held_elsewhere.into_iter().collect();
+        format!("they are also held on {}", names.join(", "))
+    };
+    failure(format!(
+        "The snapshot of {name} is empty and the baseline has {count} grant(s) there: refusing it. Read {name} again. \
+         If the grants are really gone there: {elsewhere}. First remove each of them by hand on every forge that \
+         holds it, then take them out of the baseline under every forge. Taking them out of the baseline alone, or \
+         only under {name}, revokes nothing.",
+        name = forge.as_str(),
+        count = had.len(),
+    ))
+}
+
 /// Three-way merge over the baseline and one snapshot per forge.
 ///
 /// Every change since the baseline becomes an event; each event is mirrored
@@ -721,13 +751,15 @@ pub fn plan(
     // A forge which had grants and reports none is a failed or cut read far more often than a real removal of everybody,
     // and planning from it would revoke these grants on every forge.
     for file in files {
-        let had = old.forges.get(&file.forge).map_or(0, |grants| grants.len());
-        if file.grants.is_empty() && had > 0 {
-            return Err(failure(format!(
-                "Forge {} reported no grants and the baseline has {had}: refusing the snapshot; if all of them are \
-                 really gone, remove them from the baseline",
-                file.forge.as_str()
-            )));
+        let Some(had) = old
+            .forges
+            .get(&file.forge)
+            .filter(|grants| !grants.is_empty())
+        else {
+            continue;
+        };
+        if file.grants.is_empty() {
+            return Err(empty_snapshot(file.forge, had, &old, &world));
         }
     }
     let frozen: BTreeSet<Forge> = options.frozen.iter().copied().collect();
@@ -2023,9 +2055,12 @@ mod tests {
 
     #[test]
     fn an_empty_snapshot_of_a_forge_with_grants_is_refused() {
-        let held = vec![team_grant("alice-fj", "write", Some(90))];
-        let files = vec![observed(Forge::Forgejo, 100, held)];
-        let (world, _, _, _) = observe(&maps(), &files, &roles()).unwrap();
+        let held = |handle| vec![team_grant(handle, "write", Some(90))];
+        let files = vec![
+            observed(Forge::Forgejo, 100, held("alice-fj")),
+            observed(Forge::Gitlab, 100, held("alice-gl")),
+        ];
+        let (world, _, _, _) = observe(&maps_toml().maps().unwrap(), &files, &roles()).unwrap();
         let baseline = snapshot_world(&world);
         let empty = vec![observed(Forge::Forgejo, 200, vec![])];
         let error = plan(
@@ -2037,7 +2072,10 @@ mod tests {
             &grants(),
         )
         .unwrap_err();
-        assert!(error.to_string().contains("reported no grants"), "{error}");
+        let said = error.to_string();
+        assert!(said.contains("snapshot of forgejo is empty"), "{said}");
+        assert!(said.contains("also held on gitlab"), "{said}");
+        assert!(said.contains("revokes nothing"), "{said}");
     }
 
     #[test]
