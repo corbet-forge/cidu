@@ -718,6 +718,18 @@ pub fn plan(
         return Ok(report);
     };
     let old = world_from_baseline(&validated, previous)?;
+    // A forge which had grants and reports none is a failed or cut read far more often than a real removal of everybody,
+    // and planning from it would revoke these grants on every forge.
+    for file in files {
+        let had = old.forges.get(&file.forge).map_or(0, |grants| grants.len());
+        if file.grants.is_empty() && had > 0 {
+            return Err(failure(format!(
+                "Forge {} reported no grants and the baseline has {had}: refusing the snapshot; if all of them are \
+                 really gone, remove them from the baseline",
+                file.forge.as_str()
+            )));
+        }
+    }
     let frozen: BTreeSet<Forge> = options.frozen.iter().copied().collect();
     let observed: BTreeSet<Forge> = files.iter().map(|f| f.forge).collect();
 
@@ -1427,6 +1439,12 @@ mod tests {
         }
     }
 
+    // A Forgejo snapshot with one account nobody maps: the grant under test is gone, the read itself is not empty.
+    fn still_there() -> ObservedFile {
+        let row = ("nobody-fj", "acme", Some("other"), None, "read", None);
+        observed(Forge::Forgejo, 200, vec![row])
+    }
+
     fn team_grant<'a>(handle: &'a str, role: &'a str, at: Option<i64>) -> GrantRow<'a> {
         (handle, "acme", Some("dev"), None, role, at)
     }
@@ -1655,7 +1673,7 @@ mod tests {
         // union would keep it; the merge revokes it on GitLab while the
         // frozen GitHub copy is reported, never written.
         let with_current = vec![
-            observed(Forge::Forgejo, 200, vec![]),
+            still_there(),
             read(Forge::Gitlab, "alice-gl"),
             read(Forge::Github, "alice-gh"),
         ];
@@ -1878,7 +1896,7 @@ mod tests {
         // Forgejo lost the owner grant; GitLab still shows admin. The merge
         // wants a revoke on GitLab but the namespace owner is protected.
         let files = vec![
-            observed(Forge::Forgejo, 200, vec![]),
+            still_there(),
             observed(
                 Forge::Gitlab,
                 200,
@@ -1922,7 +1940,7 @@ mod tests {
         }
         let previous = Baseline { schema: 1, forges };
         let files = vec![
-            observed(Forge::Forgejo, 200, vec![]),
+            still_there(),
             observed(
                 Forge::Gitlab,
                 200,
@@ -2001,6 +2019,25 @@ mod tests {
         assert!(report.actions.is_empty());
         assert_eq!(report.drift.len(), 1);
         assert!(!report.complete);
+    }
+
+    #[test]
+    fn an_empty_snapshot_of_a_forge_with_grants_is_refused() {
+        let held = vec![team_grant("alice-fj", "write", Some(90))];
+        let files = vec![observed(Forge::Forgejo, 100, held)];
+        let (world, _, _, _) = observe(&maps(), &files, &roles()).unwrap();
+        let baseline = snapshot_world(&world);
+        let empty = vec![observed(Forge::Forgejo, 200, vec![])];
+        let error = plan(
+            &maps_toml(),
+            Some(&baseline),
+            &empty,
+            &options(),
+            &roles(),
+            &grants(),
+        )
+        .unwrap_err();
+        assert!(error.to_string().contains("reported no grants"), "{error}");
     }
 
     #[test]
