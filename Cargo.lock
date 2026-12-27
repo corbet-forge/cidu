@@ -149,7 +149,7 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 [[package]]
 name = "cfrgf"
 version = "0.5.5"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#3745bd3156b052caa04969d50ff3e08255835655"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#54b662dbc2741c7cd88731322e1f74db813c7858"
 dependencies = [
  "cfrgl",
  "cidf",
@@ -163,7 +163,7 @@ dependencies = [
 [[package]]
 name = "cfrgl"
 version = "0.5.5"
-source = "git+https://git.corbet.ch/corbet-forge/cidl?branch=main#8630706a9e8ac0a408a0ca015e3c4c411f7739f9"
+source = "git+https://git.corbet.ch/corbet-forge/cidl?branch=main#57a3782c0fd191926b487369886e9d059c00bf66"
 dependencies = [
  "process-wrap",
  "serde_json",
@@ -185,7 +185,7 @@ dependencies = [
 [[package]]
 name = "cidf"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#3745bd3156b052caa04969d50ff3e08255835655"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#54b662dbc2741c7cd88731322e1f74db813c7858"
 dependencies = [
  "getrandom 0.4.4",
  "rustls",
@@ -285,7 +285,7 @@ dependencies = [
 [[package]]
 name = "cqlt"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidc?branch=main#0a4fc29c85e0e8af8dfb9518414ad9de0c0bb43e"
+source = "git+https://git.corbet.ch/corbet-forge/cidc?branch=main#298ff4425c246aa719e0b003722aacf250b3713c"
 dependencies = [
  "serde",
  "serde_json",
@@ -1157,9 +1157,9 @@ checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
 
 [[package]]
 name = "ureq"
-version = "3.6.0"
+version = "3.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d14ef2a0a9a4a8ae4425f87bf7e33a29dcbb7ccfa382d5becaae62dca7e588a4"
+checksum = "b019e091c7f0b7d69ff216293c10bfaffc2073516b55ee4bb38e897fbed17559"
 dependencies = [
  "base64",
  "flate2",
